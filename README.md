@@ -11,6 +11,7 @@ The system under test is a minimal FastAPI mock (`mock_model.py`) that simulates
 - [QA Strategy](#qa-strategy)
 - [Project Structure](#project-structure)
 - [Requirements](#requirements)
+- [FastAPI Mock Server](#fastapi-mock-server)
 - [How to Run Tests](#how-to-run-tests)
 - [API Contract](#api-contract)
 - [Test Coverage](#test-coverage)
@@ -50,6 +51,83 @@ See [QA_STRATEGY.md](QA_STRATEGY.md) for the full strategy document covering AI 
     ├── test_edge_cases.py              # D: Edge case tests
     ├── test_seq_load_tests.py          # E: Sequential load tests
     └── test_snapshot_regression.py     # E: Snapshot regression test
+```
+
+---
+
+## FastAPI Mock Server
+
+The system under test is implemented in `mock_model.py` using **FastAPI**. It simulates a RAG query endpoint without requiring a real LLM or retrieval backend.
+
+### Why FastAPI
+
+FastAPI was chosen for the mock because:
+
+- **`TestClient` integration** — FastAPI's `TestClient` (backed by `httpx`) lets the full test suite run in-process with no network stack, making tests fast and fully offline
+- **Pydantic validation** — request and response models are defined with Pydantic, so invalid inputs (empty question, wrong field types) are rejected automatically with `422 Unprocessable Entity`, matching what a real production API would return
+
+### Application structure (`mock_model.py`)
+
+**Response model** — shapes every response from `/query`:
+
+```python
+class QueryResponse(BaseModel):
+    answer: str
+    confidence: float
+    sources: list[str]
+    latency_ms: int
+```
+
+**Endpoints:**
+
+| Method | Path | Description |
+|--------|------|-------------|
+| `POST` | `/query` | Accepts a question, returns a deterministic answer for known questions or a low-confidence fallback for unknown ones |
+| `GET` | `/health` | Returns `{"status": "ok"}` — used by the health-check test |
+
+**Mock behaviour:**
+- Known questions (from `scenarios.json`) return the configured answer and confidence, plus a small random jitter (`±0.03`) to simulate real model variance
+- Unknown questions return `"I don't have enough information to answer that."` with a random confidence between `0.1` and `0.4`
+- Simulated latency adds a random `50–300 ms` offset to every response
+
+### How tests use FastAPI's TestClient
+
+`conftest.py` creates a session-scoped `TestClient` fixture that wraps the FastAPI app directly — no server process is started:
+
+```python
+from fastapi.testclient import TestClient
+from mock_model import app
+
+@pytest.fixture(scope="session")
+def client():
+    return TestClient(app)
+```
+
+All test files receive this `client` fixture and call it like a real HTTP client:
+
+```python
+response = client.post("/query", json={"question": "What is the contract duration?"})
+assert response.status_code == 200
+```
+
+Because `TestClient` runs in-process, tests are deterministic, require no port binding, and start instantly.
+
+### Running the mock server standalone
+
+The mock can also be started as a real HTTP server for manual exploration or integration with external tools:
+
+```bash
+python mock_model.py
+```
+
+This starts Uvicorn on `http://0.0.0.0:5055`. The interactive API docs are available at `http://localhost:5055/docs` (Swagger UI) and `http://localhost:5055/redoc`.
+
+Example curl request:
+
+```bash
+curl -X POST http://localhost:5055/query \
+  -H "Content-Type: application/json" \
+  -d '{"question": "What is the contract duration?"}'
 ```
 
 ---
