@@ -1,0 +1,14 @@
+# Web Framework for Mock API
+fastapi
+uvicorn
+
+# Testing Framework
+pytest
+httpx
+pytest-html
+
+# Utilities
+numpy
+
+
+

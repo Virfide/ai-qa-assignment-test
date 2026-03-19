@@ -1,0 +1,164 @@
+[
+    {
+        "name": "tests_test_api_behavior.py__test_happy_path",
+        "outcome": "passed",
+        "elapsed_time": 0.01,
+        "error": "No errors"
+    },
+    {
+        "name": "tests_test_api_behavior.py__test_happy_path_all_known_questions",
+        "outcome": "passed",
+        "elapsed_time": 0.01,
+        "error": "No errors"
+    },
+    {
+        "name": "tests_test_api_behavior.py__test_invalid_inputs",
+        "outcome": "passed",
+        "elapsed_time": 0.01,
+        "error": "No errors"
+    },
+    {
+        "name": "tests_test_api_behavior.py__test_missing_body",
+        "outcome": "passed",
+        "elapsed_time": 0.0,
+        "error": "No errors"
+    },
+    {
+        "name": "tests_test_api_behavior.py__test_malformed_json",
+        "outcome": "passed",
+        "elapsed_time": 0.0,
+        "error": "No errors"
+    },
+    {
+        "name": "tests_test_api_behavior.py__test_extra_fields_ignored",
+        "outcome": "passed",
+        "elapsed_time": 0.0,
+        "error": "No errors"
+    },
+    {
+        "name": "tests_test_api_behavior.py__test_endpoint",
+        "outcome": "passed",
+        "elapsed_time": 0.0,
+        "error": "No errors"
+    },
+    {
+        "name": "tests_test_edge_cases.py__test_extremely_long_question",
+        "outcome": "passed",
+        "elapsed_time": 0.0,
+        "error": "No errors"
+    },
+    {
+        "name": "tests_test_edge_cases.py__test_unicode_input",
+        "outcome": "passed",
+        "elapsed_time": 0.0,
+        "error": "No errors"
+    },
+    {
+        "name": "tests_test_edge_cases.py__test_adversarial_prompt_injection",
+        "outcome": "passed",
+        "elapsed_time": 0.0,
+        "error": "No errors"
+    },
+    {
+        "name": "tests_test_edge_cases.py__test_irrelevant_question",
+        "outcome": "passed",
+        "elapsed_time": 0.01,
+        "error": "No errors"
+    },
+    {
+        "name": "tests_test_edge_cases.py__test_gibberish_input",
+        "outcome": "passed",
+        "elapsed_time": 0.0,
+        "error": "No errors"
+    },
+    {
+        "name": "tests_test_edge_cases.py__test_repeated_query_answer_consistency",
+        "outcome": "passed",
+        "elapsed_time": 0.01,
+        "error": "No errors"
+    },
+    {
+        "name": "tests_test_edge_cases.py__test_repeated_query_confidence_stability",
+        "outcome": "passed",
+        "elapsed_time": 0.01,
+        "error": "No errors"
+    },
+    {
+        "name": "tests_test_output_structure.py__test_answer_is_nonempty_string",
+        "outcome": "passed",
+        "elapsed_time": 0.01,
+        "error": "No errors"
+    },
+    {
+        "name": "tests_test_output_structure.py__test_confidence_is_float_in_range",
+        "outcome": "passed",
+        "elapsed_time": 0.01,
+        "error": "No errors"
+    },
+    {
+        "name": "tests_test_output_structure.py__test_sources_is_nonempty_list",
+        "outcome": "passed",
+        "elapsed_time": 0.01,
+        "error": "No errors"
+    },
+    {
+        "name": "tests_test_output_structure.py__test_latency_is_positive",
+        "outcome": "passed",
+        "elapsed_time": 0.01,
+        "error": "No errors"
+    },
+    {
+        "name": "tests_test_quality_validation.py__test_answer_contains_domain_keywords",
+        "outcome": "passed",
+        "elapsed_time": 0.01,
+        "error": "No errors"
+    },
+    {
+        "name": "tests_test_quality_validation.py__test_no_banned_phrases",
+        "outcome": "passed",
+        "elapsed_time": 0.01,
+        "error": "No errors"
+    },
+    {
+        "name": "tests_test_quality_validation.py__test_uncertain_answer_has_low_confidence",
+        "outcome": "passed",
+        "elapsed_time": 0.01,
+        "error": "No errors"
+    },
+    {
+        "name": "tests_test_quality_validation.py__test_high_confidence_is_substantive",
+        "outcome": "passed",
+        "elapsed_time": 0.01,
+        "error": "No errors"
+    },
+    {
+        "name": "tests_test_quality_validation.py__test_confidence_ordering",
+        "outcome": "passed",
+        "elapsed_time": 0.0,
+        "error": "No errors"
+    },
+    {
+        "name": "tests_test_seq_load_tests.py__test_load_no_failures",
+        "outcome": "passed",
+        "elapsed_time": 0.1,
+        "error": "No errors"
+    },
+    {
+        "name": "tests_test_seq_load_tests.py__test_load_latency_p95",
+        "outcome": "passed",
+        "elapsed_time": 0.1,
+        "error": "No errors"
+    },
+    {
+        "name": "tests_test_seq_load_tests.py__test_load_no_empty_answers",
+        "outcome": "passed",
+        "elapsed_time": 0.1,
+        "error": "No errors"
+    },
+    {
+        "name": "tests_test_snapshot_regression.py__test_snapshot_regression",
+        "outcome": "passed",
+        "elapsed_time": 0.01,
+        "error": "No errors"
+    }
+]

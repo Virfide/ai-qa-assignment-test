@@ -1,0 +1,43 @@
+# Python Bytecode & Cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Virtual Environments
+venv/
+.venv/
+env/
+
+# Pytest
+#results/
+#*.results
+
+# Credentials
+*.env
+
+# Log files
+*.log
+
+# AI/ML Specific
+*.bin
+*.pt
+*.onnx
+
+# OS Specific
+.DS_Store
+Thumbs.db
+
+# JetBrains IDE
+.idea/
+
+# VSCode IDE
+.vscode/
+
+# Large media files
+*.mp4
+*.tiff
+*.avi
+*.flv
+*.mov
+*.wmv

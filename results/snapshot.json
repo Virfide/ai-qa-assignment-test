@@ -1,0 +1,25 @@
+{
+    "What is the contract duration?": {
+        "answer": "The contract duration is 24 months.",
+        "confidence": 0.9141,
+        "sources": [
+            "contract_1.pdf"
+        ]
+    },
+    "What is the termination clause?": {
+        "answer": "Either party may terminate with 30 days written notice.",
+        "confidence": 0.8219,
+        "sources": [
+            "contract_1.pdf",
+            "legal_terms.pdf"
+        ]
+    },
+    "What is the payment schedule?": {
+        "answer": "Payments are due quarterly, on the first business day.",
+        "confidence": 0.9001,
+        "sources": [
+            "contract_1.pdf",
+            "billing_policy.pdf"
+        ]
+    }
+}
