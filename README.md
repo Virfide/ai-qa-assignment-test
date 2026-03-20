@@ -189,7 +189,7 @@ pytest tests/test_snapshot_regression.py -v
 The reference snapshot is stored in `tests/snapshot_reference.json` and is committed to the repository. The test runs and compares on every invocation — no first-run setup needed.
 
 **What is compared:**
-- `answer` must match the snapshot exactly. The snapshot test uses exact answer matching because it runs against a deterministic mock. Against a real model, this test would need to be adapted.
+- `answer` must match the snapshot exactly. The snapshot test uses exact answer matching because it runs against a deterministic mock. Against a real model, this test would need to be adapted. We would use one of the approaches: semantic similarity, keyword/fact presence, LLM-as-judge, or loose string matching.
 - `sources` must match the snapshot exactly
 - `confidence` is allowed to drift within `±0.05` to account for the model's random jitter
 

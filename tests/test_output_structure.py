@@ -1,7 +1,4 @@
-# tests/test_output_structure.py
-
 def test_answer_is_nonempty_string(client, scenarios, endpoint):
-    """Answer field must be a non-empty string for every known question."""
     for item in scenarios["known_questions"]:
         resp = client.post(endpoint, json={"question": item["question"]})
         data = resp.json()
@@ -17,7 +14,6 @@ def test_answer_is_nonempty_string(client, scenarios, endpoint):
 
 
 def test_confidence_is_float_in_range(client, scenarios, endpoint):
-    """Confidence must be a float between 0.0 and 1.0."""
     for item in scenarios["known_questions"]:
         resp = client.post(endpoint, json={"question": item["question"]})
         data = resp.json()
@@ -33,7 +29,6 @@ def test_confidence_is_float_in_range(client, scenarios, endpoint):
 
 
 def test_sources_is_nonempty_list(client, scenarios, endpoint):
-    """Sources must be a non-empty list of strings for known questions."""
     for item in scenarios["known_questions"]:
         resp = client.post(endpoint, json={"question": item["question"]})
         data = resp.json()
@@ -53,7 +48,6 @@ def test_sources_is_nonempty_list(client, scenarios, endpoint):
 
 
 def test_latency_is_positive(client, scenarios, endpoint):
-    """Latency must be a positive integer."""
     for item in scenarios["known_questions"]:
         resp = client.post(endpoint, json={"question": item["question"]})
         data = resp.json()

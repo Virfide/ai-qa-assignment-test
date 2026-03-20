@@ -1,10 +1,7 @@
-# tests/test_load.py
-
 import statistics
 
 
 def test_load_no_failures(client, scenarios, test_data, endpoint):
-    """API must handle 50 sequential requests without any failures."""
     question = scenarios["known_questions"][0]["question"]
     n = test_data["thresholds"]["load_test_requests"]
 
@@ -59,7 +56,6 @@ def test_load_latency_p95(client, scenarios, test_data, endpoint, load_report_st
 
 
 def test_load_no_empty_answers(client, scenarios, test_data, endpoint):
-    """No request should return an empty answer under load."""
     question = scenarios["known_questions"][0]["question"]
     n = test_data["thresholds"]["load_test_requests"]
 

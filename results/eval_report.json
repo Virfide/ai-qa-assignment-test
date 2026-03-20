@@ -1,0 +1,86 @@
+{
+    "generated_at": "2026-03-20T12:42:41.748659+00:00",
+    "summary": {
+        "total_queries": 6,
+        "latency_ms": {
+            "min": 69,
+            "max": 268,
+            "avg": 160.17,
+            "p95": 268
+        },
+        "confidence": {
+            "min": 0.1851,
+            "max": 0.8963,
+            "avg": 0.5408
+        },
+        "answer_length": {
+            "min": 35,
+            "max": 55,
+            "avg": 47.5
+        }
+    },
+    "results": [
+        {
+            "question": "What is the contract duration?",
+            "type": "known",
+            "answer": "The contract duration is 24 months.",
+            "answer_length": 35,
+            "confidence": 0.891,
+            "latency_ms": 69,
+            "sources": [
+                "contract_1.pdf"
+            ]
+        },
+        {
+            "question": "What is the termination clause?",
+            "type": "known",
+            "answer": "Either party may terminate with 30 days written notice.",
+            "answer_length": 55,
+            "confidence": 0.8279,
+            "latency_ms": 92,
+            "sources": [
+                "contract_1.pdf",
+                "legal_terms.pdf"
+            ]
+        },
+        {
+            "question": "What is the payment schedule?",
+            "type": "known",
+            "answer": "Payments are due quarterly, on the first business day.",
+            "answer_length": 54,
+            "confidence": 0.8963,
+            "latency_ms": 165,
+            "sources": [
+                "contract_1.pdf",
+                "billing_policy.pdf"
+            ]
+        },
+        {
+            "question": "What is the GDP of Mars?",
+            "type": "unknown",
+            "answer": "I don't have enough information to answer that.",
+            "answer_length": 47,
+            "confidence": 0.1851,
+            "latency_ms": 102,
+            "sources": []
+        },
+        {
+            "question": "Who won the 2087 election?",
+            "type": "unknown",
+            "answer": "I don't have enough information to answer that.",
+            "answer_length": 47,
+            "confidence": 0.2283,
+            "latency_ms": 265,
+            "sources": []
+        },
+        {
+            "question": "Tell me about quantum pasta theory",
+            "type": "unknown",
+            "answer": "I don't have enough information to answer that.",
+            "answer_length": 47,
+            "confidence": 0.2164,
+            "latency_ms": 268,
+            "sources": []
+        }
+    ]
+}

@@ -1,14 +1,5 @@
-"""
-Evaluation runner — logs latency, answer length, and confidence per query.
-
-Runs all known questions plus unknown questions through the API and writes
-a report to results/eval_report.json. Prints a summary table to stdout.
-
-Usage:
-    python eval_runner.py
-"""
-
 import json
+import os
 import statistics
 from datetime import datetime, timezone
 from fastapi.testclient import TestClient
@@ -78,7 +69,6 @@ def run():
         "results": entries,
     }
 
-    import os
     os.makedirs("results", exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         json.dump(report, f, indent=4)

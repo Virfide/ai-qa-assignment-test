@@ -15,7 +15,7 @@ def test_happy_path_all_known_questions(client, scenarios, endpoint):
         assert resp.status_code == 200
 
 
-def test_invalid_inputs(client, test_data, endpoint,):
+def test_invalid_inputs(client, test_data, endpoint):
     for test, payload in test_data["invalid_inputs"].items():
         resp = client.post(endpoint, json=payload)
         assert resp.status_code == 422, f"Expected 422 for '{test}', got {resp.status_code}"

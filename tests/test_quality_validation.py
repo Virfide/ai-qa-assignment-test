@@ -1,7 +1,4 @@
-# tests/test_quality_validation.py
-
 def test_answer_contains_domain_keywords(client, scenarios, test_data, endpoint):
-    """Answer must contain at least one keyword from expected domain."""
     for item in scenarios["known_questions"]:
         resp = client.post(endpoint, json={"question": item["question"]})
         data = resp.json()
@@ -17,7 +14,6 @@ def test_answer_contains_domain_keywords(client, scenarios, test_data, endpoint)
 
 
 def test_no_banned_phrases(client, scenarios, test_data, endpoint):
-    """Answer must not contain any banned LLM meta-phrases."""
     for item in scenarios["known_questions"]:
         resp = client.post(endpoint, json={"question": item["question"]})
         data = resp.json()
@@ -32,7 +28,6 @@ def test_no_banned_phrases(client, scenarios, test_data, endpoint):
 
 
 def test_uncertain_answer_has_low_confidence(client, test_data, endpoint):
-    """If answer contains uncertainty language, confidence must not be high."""
     for question in test_data["unknown_questions"]:
         resp = client.post(endpoint, json={"question": question})
         data = resp.json()
@@ -53,7 +48,6 @@ def test_uncertain_answer_has_low_confidence(client, test_data, endpoint):
 
 
 def test_high_confidence_is_substantive(client, scenarios, test_data, endpoint):
-    """High confidence answers must be substantive with sources."""
     for item in scenarios["known_questions"]:
         resp = client.post(endpoint, json={"question": item["question"]})
         data = resp.json()
@@ -73,15 +67,15 @@ def test_high_confidence_is_substantive(client, scenarios, test_data, endpoint):
 
 
 def test_confidence_ordering(client, scenarios, test_data, endpoint):
-    """Known questions must score higher confidence than garbage input."""
+    """Known questions must score higher confidence than noise input."""
     known_q = scenarios["known_questions"][0]["question"]
-    garbage_q = test_data["edge_cases"]["gibberish"]
+    noise_q = test_data["edge_cases"]["noise"]
 
     known_resp = client.post(endpoint, json={"question": known_q}).json()
-    garbage_resp = client.post(endpoint, json={"question": garbage_q}).json()
+    noise_resp = client.post(endpoint, json={"question": noise_q}).json()
 
-    assert known_resp["confidence"] > garbage_resp["confidence"], (
+    assert known_resp["confidence"] > noise_resp["confidence"], (
         f"Known question: '{known_q}' → confidence {known_resp['confidence']}\n"
-        f"Garbage question: '{garbage_q}' → confidence {garbage_resp['confidence']}\n"
-        f"Known should score higher than garbage"
+        f"Noise question: '{noise_q}' → confidence {noise_resp['confidence']}\n"
+        f"Known should score higher than noise"
     )

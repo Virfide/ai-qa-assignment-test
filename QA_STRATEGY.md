@@ -26,7 +26,7 @@ Classic APIs are deterministic: the same input always produces the same output, 
 
 ## Testing Approach
 
-- **Do not assert exact answer text** against real models — validate structure, type, and heuristic properties instead.
+- **Goal is to not assert exact answer text** against real models — validate structure, type, and heuristic properties instead.
 - **Separate deterministic from non-deterministic fields** — answer text and sources are stable; confidence is not.
 - **Use data-driven thresholds** — all numeric limits (confidence ceiling, latency SLA, stability tolerance) are centralized in `tests/test_data.json` and can be tuned without changing test logic.
 - **Complement automation with human review** — factual correctness, hallucination detection, and answer quality cannot be fully automated and require periodic manual spot-checks.
